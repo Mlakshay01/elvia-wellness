@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import AuthModal from "../components/AuthModal";
+import { opt } from "../utils/img";
 
 /* ── IMAGES ── */
 const images = [
@@ -171,7 +172,10 @@ export default function PerfumeVelion() {
             {images.map((img, i) => (
               <div key={i} style={styles.slide}>
                 <img
-                  src={img}
+                  src={opt(img, 1000)}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  decoding="async"
                   alt={`VELION Solid Perfume Balm by KAEORN — view ${i + 1}`}
                   style={styles.mainImage}
                 />
@@ -225,7 +229,7 @@ export default function PerfumeVelion() {
         <div
           style={{
             ...styles.detailsColumn,
-            backgroundImage: `url(${bg})`,
+            backgroundImage: `url(${opt(bg, 1600)})`,
           }}
         >
           <div style={styles.overlay} />
@@ -320,7 +324,7 @@ export default function PerfumeVelion() {
                 <div style={styles.notesWrap}>
                   {NOTES.map((n) => (
                     <div key={n.name} style={styles.noteItem}>
-                      <img src={n.src} alt={n.name} style={styles.noteImage} />
+                      <img src={opt(n.src, 240)} loading="lazy" decoding="async" alt={n.name} style={styles.noteImage} />
                       <div style={styles.noteTitle}>{n.name}</div>
                       <div style={styles.noteDesc}>{n.desc}</div>
                     </div>
