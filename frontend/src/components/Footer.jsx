@@ -62,12 +62,6 @@ export default function Footer() {
               <Link className="link" to="/perfume/veil-fresh-perfume">
                 Veil
               </Link>
-              <Link className="link" to="/perfume/nocturne">
-                Nocturne
-              </Link>
-              <Link className="link" to="/perfume/azur">
-                Azur
-              </Link>
               <Link className="link" to="/perfume/nox">
                 Nox
               </Link>

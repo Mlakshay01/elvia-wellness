@@ -10,7 +10,7 @@
 
    WHAT IT DOES
    • Applies only to the signature perfumes listed in eligibleProductIds
-     (THÉ NOIR, SOIE FEMME, VEIL). The Halloween Edition (NOCTURNE / AZUR),
+     (THÉ NOIR, SOIE FEMME, VEIL). The other products,
      NOX, VELION and the Discovery Set are NOT eligible and keep their own
      prices/discounts.
    • The tier is chosen by how many eligible perfumes are in the cart
@@ -77,7 +77,7 @@ function computeFestiveDiscount(items, now = Date.now()) {
   let subtotal = 0;
   for (const it of items || []) {
     const id = it.productId || it.id;
-    if (!FESTIVE.eligibleProductIds.includes(id)) continue; // Halloween etc. never qualify
+    if (!FESTIVE.eligibleProductIds.includes(id)) continue; // other products never qualify
     const q = Number(it.quantity);
     const p = Number(it.price);
     if (!Number.isInteger(q) || q < 1 || !Number.isFinite(p) || p <= 0) continue;

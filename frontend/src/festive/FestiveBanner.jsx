@@ -3,7 +3,7 @@ import { formatLeft, useCountdownTo, useFestivePhase } from "./useFestive";
 import "../styles/Festive/festive.css";
 
 /* Compact offer strip for the three SIGNATURE product pages (THÉ NOIR, SOIE FEMME, VEIL).
-   Never rendered on the Halloween Edition pages. */
+   Never rendered on the other products pages. */
 export default function FestiveBanner() {
   const phase = useFestivePhase();
   const live = phase === "live";

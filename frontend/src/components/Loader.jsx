@@ -1,7 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import "../styles/Global/Utils.css";
-import { isHalloweenActive } from "../config/halloween";
-import HalloweenIntro from "../halloween/HalloweenIntro";
 import {
   bootAllowed,
   removeBootCover,
@@ -11,11 +9,10 @@ import {
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-const CLASSIC_MIN_MS = 2200; // the original splash length — the hero's staged entrance is timed to it
-const MAX_WAIT_MS = 7000; // never hold the visitor longer than this
+const CLASSIC_MIN_MS = 1200; // short splash (hero entrance timing may need a small tweak)
+const MAX_WAIT_MS = 2500; // hard cap so slow mobile never sits on the loader
 
-/* The original KAEORN splash (used when the Halloween theme is off).
-   Same upgrades as the Halloween intro:
+/* The KAEORN splash.
    • the decision to show is made on the FIRST render (it used to start hidden and flip on in an
      effect, which let one frame of the page flash before the splash),
    • it stays until the page is genuinely ready (fonts, hero video first frame, marked images),
@@ -62,13 +59,11 @@ function ClassicLoader() {
   );
 }
 
-/* While the Halloween theme is on, its intro replaces the KAEORN splash.
-   After the end date (or with the flag off) the original splash is used again.
-   Either way, the static cover from index.html is removed here, in the same commit in which the
-   loader mounts (or immediately, if no loader applies), so there is no gap and no flash. */
+/* The static cover from index.html is removed here, in the same commit in which the loader mounts,
+   so there is no gap and no flash. */
 export default function Loader() {
   useIsoLayoutEffect(() => {
     removeBootCover();
   }, []);
-  return isHalloweenActive() ? <HalloweenIntro /> : <ClassicLoader />;
+  return <ClassicLoader />;
 }

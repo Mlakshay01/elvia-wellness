@@ -7,8 +7,7 @@
 
    Plain ES (no imports / import.meta / JSX) so it can be imported by Node tests.
 
-   Applies ONLY to the signature perfumes below. The Halloween Edition
-   (NOCTURNE / AZUR) keeps its own separate launch offer in config/halloween.js.
+   Applies ONLY to the signature perfumes below. Other products never qualify.
 ========================================================================= */
 
 export const FESTIVE = {
@@ -39,7 +38,7 @@ export const FESTIVE_COPY = {
   ],
   cta: "Choose your signature",
   terms:
-    "Valid on THÉ NOIR, SOIE FEMME and VEIL only, any mix. Not valid on the Halloween Edition, which has its own offer. Cannot be combined with coupon codes: the larger saving applies. Discount is applied automatically at checkout.",
+    "Valid on THÉ NOIR, SOIE FEMME and VEIL only, any mix. Cannot be combined with coupon codes: the larger saving applies. Discount is applied automatically at checkout.",
 };
 
 const roundMoney = (n) => Math.round(Number(n) * 100) / 100;
@@ -76,7 +75,7 @@ export function computeFestiveDiscount(items, now = Date.now()) {
   let subtotal = 0;
   for (const it of items || []) {
     const id = it.productId || it.id;
-    if (!FESTIVE.eligibleProductIds.includes(id)) continue; // Halloween etc. never qualify
+    if (!FESTIVE.eligibleProductIds.includes(id)) continue; // other products never qualify
     const q = Number(it.quantity);
     const p = Number(it.price);
     if (!Number.isInteger(q) || q < 1 || !Number.isFinite(p) || p <= 0) continue;

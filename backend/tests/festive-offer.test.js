@@ -35,15 +35,15 @@ test("tier counts any mix of signature perfumes; 4+ stays at the top tier", () =
   assert.equal(S.computeFestiveDiscount([item(NOIR, 4)], LIVE).percent, 25);
 });
 
-test("Halloween Edition, NOX, VELION, Discovery Set and 30 ml variants are NOT eligible", () => {
-  for (const id of ["perfume-nocturne", "perfume-azur", "nox", "velion", "discovery-set", "the-noir-men-30ml"]) {
+test("NOX, VELION, Discovery Set and 30 ml variants are NOT eligible", () => {
+  for (const id of ["nox", "velion", "discovery-set", "the-noir-men-30ml"]) {
     assert.equal(S.computeFestiveDiscount([item(id, 3, 799)], LIVE).discountAmount, 0, id);
   }
 });
 
 test("mixed cart: only the signature perfumes are discounted and counted", () => {
-  const r = S.computeFestiveDiscount([item(NOIR, 2), item("perfume-nocturne", 5, 799)], LIVE);
-  assert.equal(r.eligibleQuantity, 2); // Halloween perfumes do NOT push the tier up
+  const r = S.computeFestiveDiscount([item(NOIR, 2), item("nox", 5, 499)], LIVE);
+  assert.equal(r.eligibleQuantity, 2); // other products do NOT push the tier up
   assert.equal(r.percent, 15);
   assert.equal(r.discountAmount, 420);
 });
@@ -97,13 +97,13 @@ test("DRIFT CHECK: server rules === storefront rules (frontend/src/config/festiv
   if (!fs.existsSync(file)) return t.skip("storefront not present next to the backend");
   const F = await import(pathToFileURL(file).href);
   assert.deepEqual(F.FESTIVE, S.FESTIVE, "FESTIVE config differs between frontend and backend");
-  const ids = [NOIR, VEIL, SOIE, "perfume-nocturne", "nox"];
+  const ids = [NOIR, VEIL, SOIE, "nox"];
   const times = [Date.parse("2026-10-19T12:00:00+05:30"), LIVE, Date.parse("2026-10-21T01:00:00+05:30")];
   let n = 0;
   for (const now of times) {
     assert.equal(F.festivePhase(now), S.festivePhase(now));
     for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) for (let c = 0; c < 3; c++) {
-      const cart = [item(ids[0], a), item(ids[1], b), item("perfume-nocturne", c, 799), item(ids[2], c)].filter((i) => i.quantity > 0);
+      const cart = [item(ids[0], a), item(ids[1], b), item("nox", c, 499), item(ids[2], c)].filter((i) => i.quantity > 0);
       assert.deepEqual(F.computeFestiveDiscount(cart, now), S.computeFestiveDiscount(cart, now));
       const festive = S.computeFestiveDiscount(cart, now);
       const orig = cart.reduce((s, i) => s + i.price * i.quantity, 0);
