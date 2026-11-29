@@ -16,6 +16,7 @@ import CrawlLink from "../components/CrawlLink";
 import { ld, ORGANIZATION_JSONLD, WEBSITE_JSONLD } from "../seo/schema";
 import useHeroVideoSrc from "../hooks/useHeroVideoSrc";
 import useBodyClass from "../hooks/useBodyClass";
+import { opt } from "../utils/img";
 import { PRODUCTS } from "../data/products";
 import FestiveOffer from "../festive/FestiveOffer";
 import { useFestivePhase } from "../festive/useFestive";
@@ -96,7 +97,9 @@ function PerfumeCard({
     >
       <div style={styles.perfumeImageWrap}>
         <img
-          src={img}
+          src={opt(img, 700)}
+          loading="lazy"
+          decoding="async"
           alt={`${name} – ${gender} Eau de Parfum by Kaeorn`}
           style={{ ...styles.perfumeImage, ...imgStyle }}
         />
@@ -372,8 +375,8 @@ export default function Home() {
             <video
               key={heroVideoSrc}
               className="hero-video"
-              data-boot-wait=""
               src={heroVideoSrc}
+              poster={heroVideoSrc.includes("mobile") ? "/videos/hero-mobile-poster.jpg" : "/videos/hero-desktop-poster.jpg"}
               autoPlay
               muted
               loop
