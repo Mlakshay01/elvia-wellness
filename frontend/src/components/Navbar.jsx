@@ -6,7 +6,6 @@ import AuthModal from "./AuthModal";
 import ProfileMenu from "./ProfileMenu";
 import "../styles/Home/Navbar.css";
 import { useCart } from "../context/CartContext";
-import { HALLOWEEN_COPY, isHalloweenActive } from "../config/halloween";
 
 const BASE_NAV_LINKS = [
   { label: "Signature Scents", id: "collection" },
@@ -17,10 +16,7 @@ const BASE_NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  // "Halloween Edition" is added only while the seasonal theme is on.
-  const NAV_LINKS = isHalloweenActive()
-    ? [BASE_NAV_LINKS[0], { label: HALLOWEEN_COPY.navLabel, id: "halloween" }, ...BASE_NAV_LINKS.slice(1)]
-    : BASE_NAV_LINKS;
+  const NAV_LINKS = BASE_NAV_LINKS;
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
@@ -115,10 +111,8 @@ export default function Navbar() {
                 scrollToSection(id);
               }}
             >
-              {id === "halloween" ? (
-                <>Halloween<span className="hw-nav-ed"> Edition</span></>
-              ) : id === "collection" ? (
-                <>Signature<span className="hw-nav-ed"> Scents</span></>
+              {id === "collection" ? (
+                <>Signature<span className="nav-ed"> Scents</span></>
               ) : (
                 label
               )}

@@ -2,7 +2,7 @@
    DUSSEHRA SIGNATURE OFFER — server side (source of truth for the charge)
    KEEP IN SYNC with frontend/src/config/dussehraOffer.js.
 
-   Signature 100 ml perfumes only. Halloween Edition, Discovery Set, balms and
+   Signature 100 ml perfumes only. other products, Discovery Set, balms and
    30 ml variants are NOT eligible and are never discounted here.
    Default sale day: Sun 18 Oct 2026, 00:00–24:00 IST.
 ========================================================================= */

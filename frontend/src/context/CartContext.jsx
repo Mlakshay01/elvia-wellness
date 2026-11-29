@@ -479,7 +479,7 @@ export function CartProvider({ children }) {
      FULL BREAKDOWN (display only)
 
      Includes the tiered festive offer on the SIGNATURE
-     perfumes (Halloween Edition never qualifies) and applies
+     perfumes (other products never qualifies) and applies
      the same "larger of festive offer / coupon" rule as the
      server. The server recomputes all of this from MongoDB.
   ========================================================= */

@@ -14,12 +14,8 @@ import NewArrivals from "../components/NewArrivals";
 import AmbassadorSection from "../components/AmbassadorSection";
 import CrawlLink from "../components/CrawlLink";
 import { ld, ORGANIZATION_JSONLD, WEBSITE_JSONLD } from "../seo/schema";
-import { HALLOWEEN_COPY, HALLOWEEN_PRODUCT_LIST } from "../config/halloween";
-import HalloweenHero from "../halloween/HalloweenHero";
 import useHeroVideoSrc from "../hooks/useHeroVideoSrc";
-import HalloweenCollection from "../halloween/HalloweenCollection";
-import { useBodyClass, useHalloweenActive } from "../halloween/hooks";
-import { playBell } from "../halloween/audioEngine";
+import useBodyClass from "../hooks/useBodyClass";
 import { PRODUCTS } from "../data/products";
 import FestiveOffer from "../festive/FestiveOffer";
 import { useFestivePhase } from "../festive/useFestive";
@@ -49,13 +45,6 @@ const MARQUEE_ITEMS = [
   "·",
 ];
 
-/* Seasonal marquee items, added in front while the Halloween theme is on. */
-const HALLOWEEN_MARQUEE_ITEMS = [
-  HALLOWEEN_COPY.marqueeLabel,
-  "·",
-  ...HALLOWEEN_PRODUCT_LIST.flatMap((p) => [p.name, "·"]),
-];
-
 /* ----- WAITLIST------*/
 const NOTIFY_WAITLIST_URL =
   "https://script.google.com/macros/s/AKfycbyvEJM9wEdqZJ3wqsCWtUKwtCh2UkzTL6PEVyshRBcp_R8BJ-vGtpQONN76tciLQl8n/exec";
@@ -74,7 +63,6 @@ function PerfumeCard({
   user,
   setShowAuth,
   addReveal,
-  showClaims = true,
   showSpecs = true,
   longevity = "8-10hrs",
   imgStyle,
@@ -95,7 +83,6 @@ function PerfumeCard({
       return;
     }
     const success = addToCart(to);
-    if (success && !showClaims) playBell(); // Halloween pair: soft bell (engine ignores it when Halloween is off / muted)
     setAdded(success ? "success" : "error");
     setTimeout(() => setAdded(null), 2000);
   }
@@ -168,11 +155,10 @@ export default function Home() {
   const { addToCart } = useCart();
   const [showAuth, setShowAuth] = useState(false);
   const heroVideoSrc = useHeroVideoSrc();
-  const halloween = useHalloweenActive();
-  // The hero video is dark (and so was the Halloween hero): the transparent navbar uses light text until the page is scrolled.
-  useBodyClass("hw-nav-light");
+  // The hero video is dark: the transparent navbar uses light text until the page is scrolled.
+  useBodyClass("nav-on-dark");
 
-  // Dussehra festive offer (signature perfumes only — never the Halloween pair)
+  // Dussehra festive offer (signature perfumes only)
   const festivePhase = useFestivePhase();
   const festiveBadge =
     festivePhase === "live"
@@ -269,7 +255,7 @@ export default function Home() {
           <div>
             <p className="section-eyebrow">THE SIGNATURE COLLECTION</p>
             <h2 className="section-title">
-              {halloween ? "Three moods." : "Five moods."}
+              Three moods.
               <br />
               <em>One skin.</em>
             </h2>
@@ -283,7 +269,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className={`perfume-row perfume-row--${halloween ? 3 : 5}`}>
+      <div className={`perfume-row perfume-row--3`}>
         {[
           {
             to: "/perfume/noir-party-perfume",
@@ -316,27 +302,6 @@ export default function Home() {
             // mrp: "₹1,399",
           },
         ]
-          .concat(
-            halloween
-              ? []
-              : HALLOWEEN_PRODUCT_LIST.map((p) => ({
-                  to: p.route,
-                  img: p.images.front,
-                  gender: p.mood.toUpperCase(),
-                  name: p.name,
-                  mood: p.tagline,
-                  price: `₹${p.price}`,
-                  mrp: p.mrp > p.price ? `₹${p.mrp}` : undefined,
-                  size: p.size,
-                  concentration: p.oils,
-                  longevity: p.longevity,
-                  showClaims: false, // still no festive badge / bell tweak for these
-                  imgStyle: {
-                    objectFit: "contain",
-                    background: `linear-gradient(180deg, ${p.theme.bgFrom}, ${p.theme.bgTo})`,
-                  },
-                })),
-          )
           .map((p) => (
             <PerfumeCard
               key={p.name}
@@ -346,22 +311,12 @@ export default function Home() {
               user={user}
               setShowAuth={setShowAuth}
               addReveal={addReveal}
-              badge={p.showClaims === false ? null : festiveBadge}
+              badge={festiveBadge}
             />
           ))}
       </div>
     </section>
   );
-
-  const halloweenNode = halloween ? (
-    <HalloweenCollection
-      navigate={navigate}
-      addReveal={addReveal}
-      user={user}
-      addToCart={addToCart}
-      setShowAuth={setShowAuth}
-    />
-  ) : null;
 
   const newArrivalsNode = (
     <NewArrivals
@@ -412,87 +367,78 @@ export default function Home() {
         }}
       >
         {/* ── HERO ── */}
-        {halloween ? (
-          <HalloweenHero />
-        ) : (
-          <section className="hero" id="hero">
-            {heroVideoSrc && (
-              <video
-                key={heroVideoSrc}
-                className="hero-video"
-                data-boot-wait=""
-                src={heroVideoSrc}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-hidden="true"
-                ref={(el) => {
-                  if (el) {
-                    el.muted = true;
-                    el.play().catch(() => {});
-                  }
+        <section className="hero" id="hero">
+          {heroVideoSrc && (
+            <video
+              key={heroVideoSrc}
+              className="hero-video"
+              data-boot-wait=""
+              src={heroVideoSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              ref={(el) => {
+                if (el) {
+                  el.muted = true;
+                  el.play().catch(() => {});
+                }
+              }}
+            />
+          )}
+          <div className="hero-video-overlay" />
+          <div className="hero-ambient" />
+          <div className="hero-content">
+            {/* eyebrow: brand · product type */}
+            <p className="hero-eyebrow">KAEORN · EAU DE PARFUM</p>
+            <h1 className="hero-title">
+              Scent that
+              <br />
+              <em>stays with</em>
+              <br />
+              you.
+            </h1>
+            <p className="hero-sub">
+              Not a statement. Not a performance.
+              <br />A quiet presence — intimate, lasting, entirely your own.
+            </p>
+            <div className="hero-actions">
+              <button
+                onClick={() => {
+                  document
+                    .getElementById("collection")
+                    ?.scrollIntoView({ behavior: "smooth" });
                 }}
-              />
-            )}
-            <div className="hero-video-overlay" />
-            <div className="hero-ambient" />
-            <div className="hero-content">
-              {/* eyebrow: brand · product type */}
-              <p className="hero-eyebrow">KAEORN · EAU DE PARFUM</p>
-              <h1 className="hero-title">
-                Scent that
-                <br />
-                <em>stays with</em>
-                <br />
-                you.
-              </h1>
-              <p className="hero-sub">
-                Not a statement. Not a performance.
-                <br />A quiet presence — intimate, lasting, entirely your own.
-              </p>
-              <div className="hero-actions">
-                <button
-                  onClick={() => {
-                    document
-                      .getElementById("collection")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="btn-primary"
-                >
-                  Explore Collection
-                </button>
-                <button
-                  onClick={() => {
-                    document
-                      .getElementById("about")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  className="btn-outline"
-                >
-                  Our Story
-                </button>
-              </div>
+                className="btn-primary"
+              >
+                Explore Collection
+              </button>
+              <button
+                onClick={() => {
+                  document
+                    .getElementById("about")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="btn-outline"
+              >
+                Our Story
+              </button>
             </div>
-            <div className="hero-scroll">
-              <span>Scroll</span>
-              <div className="scroll-track">
-                <div className="scroll-thumb" />
-              </div>
+          </div>
+          <div className="hero-scroll">
+            <span>Scroll</span>
+            <div className="scroll-track">
+              <div className="scroll-thumb" />
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* ── MARQUEE ── */}
-        <div className={`marquee-wrap${halloween ? " hw-marquee" : ""}`}>
+        <div className="marquee-wrap">
           <div className="marquee-track">
-            {(() => {
-              const items = halloween
-                ? [...HALLOWEEN_MARQUEE_ITEMS, ...MARQUEE_ITEMS]
-                : MARQUEE_ITEMS;
-              return [...items, ...items];
-            })().map((item, i) => (
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
               <span
                 key={i}
                 className={`marquee-item${item === "·" ? " marquee-sep" : ""}`}
@@ -503,21 +449,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── ORDER ────────────────────────────────────────────────────────────────
-            While the Halloween theme is on, the SIGNATURE scents (with the Dussehra offer) come
-            first, so they are never buried under the seasonal edition; Halloween follows.
-            Otherwise: signature scents first, then the solid perfumes (new arrivals) below. ── */}
-        {halloween ? (
-          <>
-            <FestiveOffer
-              unitPrice={PRODUCTS["/perfume/noir-party-perfume"].price}
-              onChoose={scrollToSignature}
-            />
-            {signatureNode}
-            {halloweenNode}
-            {newArrivalsNode}
-          </>
-        ) : (
+        {/* ── ORDER: signature scents first, then the solid perfumes (new arrivals) below. ── */}
           <>
             <FestiveOffer
               unitPrice={PRODUCTS["/perfume/noir-party-perfume"].price}
@@ -526,7 +458,6 @@ export default function Home() {
             {signatureNode}
             {newArrivalsNode}
           </>
-        )}
 
         {/* ── ABOUT ── */}
         <section className="about" id="about">

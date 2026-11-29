@@ -6,10 +6,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import Loader from "./components/Loader";
-import HalloweenProduct from "./halloween/HalloweenProduct";
-import HalloweenGlobals from "./halloween/HalloweenGlobals";
-import { HALLOWEEN_PRODUCT_LIST, isHalloweenActive } from "./config/halloween";
-import "./styles/Halloween/halloween.css";
 
 import Home from "./pages/Home";
 import Blogs from "./pages/Blogs";
@@ -83,7 +79,6 @@ function Layout({ children }) {
       {!isAdmin && <Navbar />}
       <ScrollToTop />
       <Loader />
-      <HalloweenGlobals />
       {children}
       {!isAdmin && <Footer />}
     </>
@@ -92,8 +87,6 @@ function Layout({ children }) {
 
 /* ── CURSOR ── */
 function useCursor() {
-  const { pathname } = useLocation();
-  const halloweenCursor = isHalloweenActive() && !pathname.startsWith("/admin");
 
   useEffect(() => {
     const cr = document.getElementById("cr");
@@ -102,11 +95,8 @@ function useCursor() {
 
     let mx = 0, my = 0, cx = 0, cy = 0;
 
-    // Halloween: the cursor is blood red on every surface (it reads on both paper and near-black).
-    const RED = "#b3122e";
-    const ink = halloweenCursor ? RED : "#0d0c0b";
-    const onDark = halloweenCursor ? RED : "white";
-    document.body.classList.toggle("hw-cursor", halloweenCursor);
+    const ink = "#0d0c0b";
+    const onDark = "white";
 
     cr.style.setProperty("border-color", ink);
     cdot.style.setProperty("background", ink);
@@ -168,9 +158,8 @@ function useCursor() {
       document.removeEventListener("mouseover", onEnter);
       document.removeEventListener("mouseout", onLeave);
       cancelAnimationFrame(raf);
-      document.body.classList.remove("hw-cursor");
     };
-  }, [halloweenCursor]);
+  }, []);
 }
 
 /* ── APP ROOT ── */
@@ -197,10 +186,6 @@ export default function AppRoot() {
           <Route path="/perfume/nox" element={<PerfumeNox />} />
           <Route path="/perfume/velion" element={<PerfumeVelion />} />
           <Route path="/perfume/discovery-set" element={<PerfumeDiscoverySet />} />
-          {/* Halloween Edition — routes come from src/config/halloween.js and stay live after the event */}
-          {HALLOWEEN_PRODUCT_LIST.map((p) => (
-            <Route key={p.key} path={p.route} element={<HalloweenProduct productKey={p.key} />} />
-          ))}
 
           {/* AMBASSADOR PROGRAM */}
           <Route path="/program/ambassador" element={<AmbassadorProgram />} />

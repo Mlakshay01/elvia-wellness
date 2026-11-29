@@ -157,3 +157,21 @@ nav.scrolled {
   body { cursor: auto; }
   .nav-ham {display: flex;}
 }
+
+/* ── NAVBAR over the dark home hero ──
+   nav-on-dark is set on <body> by the home page: light text until the page is scrolled. */
+body.nav-on-dark nav:not(.scrolled) .nav-logo,
+body.nav-on-dark nav:not(.scrolled) .nav-back { color: #efe6dc; }
+body.nav-on-dark nav:not(.scrolled) .nav-center a,
+body.nav-on-dark nav:not(.scrolled) .nav-link { color: rgba(239, 230, 220, 0.66); }
+body.nav-on-dark nav:not(.scrolled) .nav-center a:hover,
+body.nav-on-dark nav:not(.scrolled) .nav-link:hover { color: #efe6dc; }
+body.nav-on-dark nav:not(.scrolled) .nav-signin,
+body.nav-on-dark nav:not(.scrolled) .nav-cart { color: #efe6dc; border-color: rgba(239, 230, 220, 0.28); }
+body.nav-on-dark nav:not(.scrolled) .cart-badge { background: #efe6dc; color: #070508; }
+body.nav-on-dark:not(:has(nav.scrolled)) .nav-ham span { background: #efe6dc; }
+
+/* "Signature Scents" → "Signature" on narrower laptops */
+@media (max-width: 1360px) {
+  .nav-center .nav-ed { display: none; }
+}

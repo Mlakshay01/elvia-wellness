@@ -173,7 +173,7 @@ export default function Cart() {
      getCouponDiscount()/getFinalTotal() compute internally.
   ========================================================= */
 
-  /* Includes the tiered festive offer (signature perfumes only; Halloween never qualifies) and the
+  /* Includes the tiered festive offer (signature perfumes only) and the
      "larger of festive offer / coupon" rule — the same maths the server applies at checkout. */
   const breakdown = getBreakdown();
 

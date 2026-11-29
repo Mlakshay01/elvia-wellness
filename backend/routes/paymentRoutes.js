@@ -355,7 +355,7 @@ router.post("/create-order", userAuth, async (req, res) => {
 
        Computed ONLY from the database prices
        loaded above. Applies to the signature
-       perfumes only — never to the Halloween
+       perfumes only 
        Edition, which keeps its own pricing.
        Combined with a coupon per the policy
        in config/festiveOffer.js (default:

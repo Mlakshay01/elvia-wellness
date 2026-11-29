@@ -2,7 +2,7 @@
    DUSSEHRA SIGNATURE OFFER — single source of truth (storefront side)
    -------------------------------------------------------------------------
    One-day, 3-tier offer on the SIGNATURE perfumes only.
-   NOT valid on: Halloween Edition (NOCTURNE / AZUR), Discovery Set, balms,
+   NOT valid on: other products, Discovery Set, balms,
    30 ml variants. Those keep their own pricing untouched.
 
    KEEP IN SYNC with backend/config/dussehraOffer.js — the server recalculates

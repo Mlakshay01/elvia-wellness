@@ -7,7 +7,7 @@ import {
   computeDussehraOffer,
 } from "../config/dussehraOffer";
 
-/* The three signature perfumes this offer covers (100 ml). Halloween Edition is NOT here. */
+/* The three signature perfumes this offer covers (100 ml). */
 const SIGNATURE = [
   { route: "/perfume/noir-party-perfume", gender: "MEN", mood: "Fruity · Aromatic · Gourmand" },
   { route: "/perfume/veil-fresh-perfume", gender: "UNISEX", mood: "Citrus · Spicy · Woody" },
@@ -120,7 +120,7 @@ export default function DussehraOffer({ navigate, addToCart, user, setShowAuth }
 
         <p className="dso-fine">
           Applied automatically in your cart on THÉ NOIR, VEIL and SOIE FEMME (100 ml), mix and match.
-          Not valid on the Halloween Edition, Discovery Set or balms. Cannot be combined with partner codes.
+          Not valid on the Discovery Set or balms. Cannot be combined with partner codes.
         </p>
       </div>
     </section>

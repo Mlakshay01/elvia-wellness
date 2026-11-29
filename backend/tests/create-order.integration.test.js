@@ -19,8 +19,6 @@ const DB = {
   "the-noir-men": { productId: "the-noir-men", name: "THÉ NOIR", price: 1399, images: [] },
   "perfume-veil-unisex": { productId: "perfume-veil-unisex", name: "VEIL", price: 1399, images: [] },
   "perfume-soie-femme": { productId: "perfume-soie-femme", name: "SOIE FEMME", price: 1399, images: [] },
-  "perfume-nocturne": { productId: "perfume-nocturne", name: "NOCTURNE", price: 799, images: [] },
-  "perfume-azur": { productId: "perfume-azur", name: "AZUR", price: 799, images: [] },
   nox: { productId: "nox", name: "NOX", price: 499, images: [] },
 };
 const PARTNERS = {
@@ -97,21 +95,12 @@ test("LIVE: 1 / 2 / 3 signature perfumes are charged exactly ₹1,259 / ₹2,378
   }
 });
 
-test("LIVE: Halloween perfumes keep their own price and are never discounted by the tiers", async () => {
-  at(L);
-  const { body } = await checkout(cart(["perfume-nocturne", 2], ["perfume-azur", 1]));
-  assert.equal(body.order.originalAmount, 2397);
-  assert.equal(body.order.discountAmount, 0);
-  assert.equal(body.order.totalAmount, 2397);
-  assert.equal(body.order.festiveOffer, null);
-});
-
 test("LIVE: mixed cart — tier counts and discounts the signature perfumes only", async () => {
   at(L);
-  const { body } = await checkout(cart(["the-noir-men", 2], ["perfume-nocturne", 1]));
-  assert.equal(body.order.originalAmount, 2798 + 799);
+  const { body } = await checkout(cart(["the-noir-men", 2], ["nox", 1]));
+  assert.equal(body.order.originalAmount, 2798 + 499);
   assert.equal(body.order.discountAmount, 420); // 15% of 2798 only
-  assert.equal(body.order.totalAmount, 3177);
+  assert.equal(body.order.totalAmount, 2877);
   assert.equal(body.order.festiveOffer.eligibleQuantity, 2);
 });
 
