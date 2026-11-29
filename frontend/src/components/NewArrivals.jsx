@@ -12,6 +12,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import CrawlLink from "./CrawlLink";
+import { opt } from "../utils/img";
 
 /* ── Replace these with real Cloudinary URLs when ready ── */
 const NOX_IMG =
@@ -124,7 +125,9 @@ function ArrivalCard({
           onClick={() => navigate(product.route)}
         >
           <img
-            src={product.img}
+            src={opt(product.img, 900)}
+            loading="lazy"
+            decoding="async"
             alt={`${product.name} ${product.subtitle} by KAEORN`}
             style={cardStyles.img}
             className="na-img"
