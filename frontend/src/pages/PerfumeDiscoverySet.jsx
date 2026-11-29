@@ -8,6 +8,7 @@ import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import AuthModal from "../components/AuthModal";
 import { PRODUCTS } from "../data/products";
+import { opt } from "../utils/img";
 
 /* ── PRODUCT (price/id live in data/products.js) ── */
 const ROUTE = "/perfume/discovery-set";
@@ -192,7 +193,10 @@ export default function PerfumeDiscoverySet() {
             {images.map((img, i) => (
               <div key={i} style={styles.imageSlide}>
                 <img
-                  src={img}
+                  src={opt(img, 1000)}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  decoding="async"
                   alt={`KAEORN Discovery Set — ${INSIDE[i].name} 30 ml Eau de Parfum`}
                   style={styles.galleryImage}
                 />
@@ -246,7 +250,7 @@ export default function PerfumeDiscoverySet() {
         <div
           style={{
             ...styles.detailsColumn,
-            backgroundImage: `url(${bg})`,
+            backgroundImage: `url(${opt(bg, 1600)})`,
           }}
         >
           <div style={styles.overlay} />

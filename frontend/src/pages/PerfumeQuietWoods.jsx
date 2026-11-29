@@ -10,6 +10,7 @@ import AuthModal from "../components/AuthModal";
 import SizeSelector from "../components/SizeSelector";
 import { getSizeOptions } from "../data/products";
 import FestiveBanner from "../festive/FestiveBanner";
+import { opt } from "../utils/img";
 
 /* ── SIZES (30 ml / 100 ml) ── */
 const SIZE_OPTIONS = getSizeOptions("/perfume/soie-femme-floral-perfume");
@@ -214,7 +215,10 @@ export default function PerfumeQuietWoods() {
             {images.map((img, i) => (
               <div key={i} style={styles.imageSlide}>
                 <img
-                  src={img}
+                  src={opt(img, 1000)}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  decoding="async"
                   alt={`SOIE FEMME Eau de Parfum by KAEORN — view ${i + 1}`}
                   style={styles.galleryImage}
                 />
@@ -268,7 +272,7 @@ export default function PerfumeQuietWoods() {
         <div
           style={{
             ...styles.detailsColumn,
-            backgroundImage: `url(${bg})`,
+            backgroundImage: `url(${opt(bg, 1600)})`,
           }}
         >
           <div style={styles.overlay} />
@@ -353,7 +357,7 @@ export default function PerfumeQuietWoods() {
                 <div style={styles.notesWrap}>
                   {NOTES.map((n) => (
                     <div key={n.name} style={styles.noteItem}>
-                      <img src={n.src} alt={n.name} style={styles.noteImage} />
+                      <img src={opt(n.src, 240)} loading="lazy" decoding="async" alt={n.name} style={styles.noteImage} />
                       <div style={styles.noteTitle}>{n.name}</div>
                       <div style={styles.noteDesc}>{n.desc}</div>
                     </div>
