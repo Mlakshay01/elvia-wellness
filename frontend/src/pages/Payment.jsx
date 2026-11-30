@@ -1,3 +1,4 @@
+import { trackPurchase } from "../analytics/track";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useEffect, useState } from "react";
@@ -376,6 +377,8 @@ export default function Payment() {
             /* ==============================
                  SUCCESS
               ============================== */
+
+            trackPurchase({ orderId: mongoOrderId, value: serverTotalAmount, items: cartItems });
 
             clearCart();
 

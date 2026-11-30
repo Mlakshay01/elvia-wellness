@@ -6,6 +6,9 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import Loader from "./components/Loader";
+import { useCart } from "./context/CartContext";
+import { PRODUCTS } from "./data/products";
+import { trackPageView, trackViewContent, trackInitiateCheckout } from "./analytics/track";
 
 import Home from "./pages/Home";
 import Blogs from "./pages/Blogs";
@@ -68,6 +71,18 @@ const isPrivatePath = (p) => PRIVATE_PATHS.some((x) => p === x || p.startsWith(x
 function Layout({ children }) {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith("/admin");
+  const { cartItems, getCartTotal } = useCart();
+
+  // Analytics: one page view per route, plus product-view and checkout events.
+  useEffect(() => {
+    const path = location.pathname;
+    if (path.startsWith("/admin")) return;
+    trackPageView(path);
+    const product = PRODUCTS[path];
+    if (product) trackViewContent(product);
+    if (path === "/checkout/address") trackInitiateCheckout(cartItems, getCartTotal());
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fire on route change only
+  }, [location.pathname]);
 
   return (
     <>

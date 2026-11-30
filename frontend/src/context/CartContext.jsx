@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 import { PRODUCTS } from "../data/products";
 import { computeBreakdown } from "../config/festive";
 import { useFestivePhase } from "../festive/useFestive";
+import { trackAddToCart } from "../analytics/track";
 
 const CartContext = createContext();
 
@@ -263,6 +264,8 @@ export function CartProvider({ children }) {
     }
 
     const canonicalProductId = product.id;
+
+    trackAddToCart(product);
 
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === canonicalProductId);

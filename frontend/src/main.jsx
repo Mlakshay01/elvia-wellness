@@ -9,6 +9,7 @@ import AppRoot from "./App";
 
 import "./index.css";
 import { captureReferralFromUrl } from "./utils/referral";
+import { initAnalytics } from "./analytics/track";
 
 // Remember ?coupon= / ?ref= from whatever page the visitor lands on
 captureReferralFromUrl();
@@ -22,6 +23,7 @@ captureReferralFromUrl();
 document.head.querySelectorAll("[data-prerender]").forEach((el) => el.remove());
 // Body classes written by the prerender step (dark-page navbar); the pages re-apply them if still needed.
 document.body.classList.remove("nav-on-dark");
+initAnalytics();
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
