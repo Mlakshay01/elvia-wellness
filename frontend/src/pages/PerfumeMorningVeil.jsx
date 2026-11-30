@@ -18,6 +18,7 @@ const SIZE_OPTIONS = getSizeOptions("/perfume/veil-fresh-perfume");
 /* ── IMAGES ── */
 const images = [
   "https://res.cloudinary.com/dhh2i1soo/image/upload/v1794847815/veil_hero_fsb8te.png",
+  "https://res.cloudinary.com/dhh2i1soo/image/upload/v1795971966/7ba769e3-5e7d-4763-acdd-52bfb544fe6c_bbp8pv.jpg",
   "https://res.cloudinary.com/dhh2i1soo/image/upload/v1794847814/veil_model_xjp5wk.png",
   "https://res.cloudinary.com/dhh2i1soo/image/upload/v1794848909/kaeorn_packaging_front_tpt7xc.png",
   "https://res.cloudinary.com/dhh2i1soo/image/upload/v1794847814/veil_packaging_back_dlhxqn.png",
